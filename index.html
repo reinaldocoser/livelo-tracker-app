@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Livelo Tracker em tela cheia: abre o app (Apps Script) sem Safari, sem Google Sites.
+     Não guarda dados nem senha aqui: a senha fica só no aparelho (pedida uma vez) e cada chamada a confere. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Livelo Tracker">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.json">
+<title>Livelo Tracker</title>
+<style>html,body{background:#000;margin:0;color:#888;font:16px -apple-system,system-ui,sans-serif}#m{text-align:center;margin-top:42vh}</style>
+</head><body><div id="m">Carregando…</div>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbyZtL5XaJZ09QRYYlPkRnAJdh58aIW7RJgRtX8JxeXm9t9hIOxomzbMS6ltU6uI0nbW/exec';
+// Imita google.script.run: cada chamada vira um POST para o app (texto simples, sem "preflight").
+var SHIM = '<script>var API=' + JSON.stringify(API) + ';var google={script:{run:(function mk(ok,err){return new Proxy({},{get:function(_,n){' +
+  'if(n==="withSuccessHandler")return function(f){return mk(f,err)};if(n==="withFailureHandler")return function(f){return mk(ok,f)};' +
+  'return function(){var a=[].slice.call(arguments);fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({api:n,args:a})})' +
+  '.then(function(r){return r.json()}).then(function(j){if(j.erro){if(err)err(new Error(j.erro))}else if(ok)ok(j.r)})' +
+  '.catch(function(e){if(err)err(e)})}}})})()}};<\/script>';
+function mostrar(html){ html = html.replace(/<head>/i, '<head>' + SHIM); document.open(); document.write(html); document.close(); }
+var CACHE = 'livelo_pagina';
+var guardada = null; try { guardada = localStorage.getItem(CACHE); } catch (e) {}
+fetch(API + '?pagina=1').then(function(r){ return r.text(); }).then(function(html){
+  if (!/<html/i.test(html)) throw new Error('resposta inesperada');
+  try { localStorage.setItem(CACHE, html); } catch (e) {}
+  mostrar(html);
+}).catch(function(e){
+  if (guardada) mostrar(guardada);
+  else document.getElementById('m').textContent = 'Sem conexão com o Livelo Tracker. Tente de novo.';
+});
+</script></body></html>
