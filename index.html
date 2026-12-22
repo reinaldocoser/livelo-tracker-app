@@ -18,7 +18,12 @@ var SHIM = '<script>var API=' + JSON.stringify(API) + ';var google={script:{run:
   'if(n==="withSuccessHandler")return function(f){return mk(f,err)};if(n==="withFailureHandler")return function(f){return mk(ok,f)};' +
   'return function(){var a=[].slice.call(arguments);fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({api:n,args:a})})' +
   '.then(function(r){return r.json()}).then(function(j){if(j.erro){if(err)err(new Error(j.erro))}else if(ok)ok(j.r)})' +
-  '.catch(function(e){if(err)err(e)})}}})})()}};<\/script>';
+  '.catch(function(e){if(err)err(e)})}}})})()}};<\/script>' +
+  // Versão nova do app: ao voltar para o app (ou a cada 15 min) confere a página e recarrega sozinho se mudou.
+  '<script>(function(){function conf(){fetch(API+"?pagina=1").then(function(r){return r.text()}).then(function(h){' +
+  'if(!/<html/i.test(h))return;var v=null;try{v=localStorage.getItem("livelo_pagina")}catch(e){}' +
+  'if(v!==h){try{localStorage.setItem("livelo_pagina",h)}catch(e){}location.reload()}}).catch(function(){})}' +
+  'document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")conf()});setInterval(conf,900000)})();<\/script>';
 var BASE = location.href.replace(/[^\/]*$/, '');
 var CABECA = '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">' +
   '<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Livelo Tracker"><title>Livelo Tracker</title>' +
