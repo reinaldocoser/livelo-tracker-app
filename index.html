@@ -20,7 +20,7 @@ var SHIM = '<script>var API=' + JSON.stringify(API) + ';var google={script:{run:
   '.then(function(r){return r.json()}).then(function(j){if(j.erro){if(err)err(new Error(j.erro))}else if(ok)ok(j.r)})' +
   '.catch(function(e){if(err)err(e)})}}})})()}};<\/script>';
 var BASE = location.href.replace(/[^\/]*$/, '');
-var CABECA = '<base href="' + BASE + '"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">' +
+var CABECA = '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">' +
   '<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Livelo Tracker"><title>Livelo Tracker</title>' +
   '<link rel="apple-touch-icon" sizes="180x180" href="' + BASE + 'apple-touch-icon.png"><link rel="icon" href="' + BASE + 'icone.png"><link rel="manifest" href="' + BASE + 'manifest.json">';
 function mostrar(html){ html = html.replace(/<head>/i, '<head>' + CABECA + SHIM); document.open(); document.write(html); document.close(); }
